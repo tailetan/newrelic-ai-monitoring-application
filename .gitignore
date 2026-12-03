@@ -1,0 +1,27 @@
+# Secrets
+**/secrets.yaml
+**/values.yaml
+*.env.local
+
+# Node
+react-crud-app/node_modules/
+react-crud-app/build/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# .NET
+dotnet/bin/
+dotnet/obj/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
+
+# Word lock files
+~$*.docx

@@ -6,6 +6,7 @@ import HeaderComponent from './components/HeaderComponent';
 import FooterComponent from './components/FooterComponent';
 import CreateUserComponent from './components/CreateUserComponent';
 import ViewUserComponent from './components/ViewUserComponent';
+import ChatComponent from './components/ChatComponent';
 
 function App() {
   return (
@@ -18,6 +19,7 @@ function App() {
                           <Route path = "/users" component = {ListUserComponent}></Route>
                           <Route path = "/add-user/:id" component = {CreateUserComponent}></Route>
                           <Route path = "/view-user/:id" component = {ViewUserComponent}></Route>
+                          <Route path = "/chat" component = {ChatComponent}></Route>
                     </Switch>
                 </div>
               <FooterComponent />

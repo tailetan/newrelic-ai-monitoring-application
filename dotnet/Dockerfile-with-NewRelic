@@ -11,15 +11,15 @@ RUN dotnet restore \
 FROM mcr.microsoft.com/dotnet/aspnet:8.0
 WORKDIR /app
 
-# Install New Relic Agent
-RUN apt-get update && apt-get install -y wget ca-certificates gnupg \
-    && echo 'deb http://apt.newrelic.com/debian/ newrelic non-free' | tee /etc/apt/sources.list.d/newrelic.list \
-    && wget https://download.newrelic.com/548C16BF.gpg \
-    && apt-key add 548C16BF.gpg \
+# Install New Relic .NET agent (profiler) from the official APT repository
+RUN apt-get update && apt-get install -y --no-install-recommends wget ca-certificates gnupg \
+    && wget -qO- https://download.newrelic.com/548C16BF.gpg | gpg --dearmor -o /usr/share/keyrings/newrelic.gpg \
+    && echo 'deb [signed-by=/usr/share/keyrings/newrelic.gpg] http://apt.newrelic.com/debian/ newrelic non-free' > /etc/apt/sources.list.d/newrelic.list \
     && apt-get update \
-    && apt-get install -y newrelic-dotnet-agent \
+    && apt-get install -y --no-install-recommends newrelic-dotnet-agent \
     && rm -rf /var/lib/apt/lists/* /tmp/* /var/tmp/*
 
+# The profiler is enabled through CORECLR_* environment variables set in the K8s manifest
 COPY --from=build /app/out ./
 ENV ASPNETCORE_URLS=http://+:9080
 ENV ASPNETCORE_ENVIRONMENT=Production

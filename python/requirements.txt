@@ -1,5 +1,4 @@
 Flask==2.3.3
-openai==0.28.1
+openai==1.58.1
 newrelic==10.15.0
-langchain==0.0.350
 requests==2.31.0

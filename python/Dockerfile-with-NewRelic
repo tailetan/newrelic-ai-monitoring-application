@@ -1,13 +1,16 @@
+# AI Chatbot - WITH New Relic APM + AI Monitoring
 FROM python:3.11-slim
 
 WORKDIR /app
 
 COPY requirements.txt .
-RUN pip install -r requirements.txt
+RUN pip install --no-cache-dir -r requirements.txt
 
 COPY . .
 
 EXPOSE 5000
 
-# Start with New Relic
-CMD ["python", "app.py"]
+# newrelic-admin starts the agent before the app imports Flask/OpenAI,
+# so OpenAI calls are auto-instrumented for AI Monitoring.
+# Config: NEW_RELIC_CONFIG_FILE / NEW_RELIC_LICENSE_KEY / NEW_RELIC_APP_NAME (set in the K8s manifest).
+CMD ["newrelic-admin", "run-program", "python", "app.py"]
